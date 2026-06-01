@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  JOURNALIST
+  EDITOR
+  EDITOR_IN_CHIEF
+  TECH_ADMIN
+}
+
+enum Language {
+  SOMALI
+  ENGLISH
+}
+
+enum ArticleStatus {
+  IDEA
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  PUBLISHED
+  CORRECTED
+  ARCHIVED
+}
+
+enum ContentType {
+  NEWS
+  ANALYSIS
+  OPINION
+  INVESTIGATION
+  EXPLAINER
+  MULTIMEDIA
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  name      String?
+  password  String
+  role      Role       @default(JOURNALIST)
+  author    Author?
+  auditLogs AuditLog[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Author {
+  id        String    @id @default(uuid())
+  userId    String    @unique
+  user      User      @relation(fields: [userId], references: [id])
+  name      String
+  bio       String?   @db.Text
+  avatar    String?
+  articles  Article[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Article {
+  id              String            @id @default(uuid())
+  title           String
+  content         String            @db.Text
+  slug            String            @unique
+  excerpt         String?
+  mainImage       String?
+  imageCaption    String?
+  contentType     ContentType       @default(NEWS)
+  authorId        String
+  author          Author            @relation(fields: [authorId], references: [id])
+  categoryId      String
+  category        Category          @relation(fields: [categoryId], references: [id])
+  tags            Tag[]
+  revisions       ArticleRevision[]
+  auditLogs       AuditLog[]
+  language        Language          @default(SOMALI)
+  status          ArticleStatus     @default(DRAFT)
+  isBreaking      Boolean           @default(false)
+  isFeatured      Boolean           @default(false)
+  publishedAt     DateTime?
+  publishedBy     String?           // User ID of Editor-in-Chief who published
+  viewCount       Int               @default(0)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model ArticleRevision {
+  id        String   @id @default(uuid())
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id])
+  content   String   @db.Text
+  editorId  String
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String   // e.g. "PUBLISH", "STATE_CHANGE"
+  targetId  String?  // Article ID or other entity
+  article   Article? @relation(fields: [targetId], references: [id])
+  payload   Json?
+  ipAddress String?
+  timestamp DateTime @default(now())
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  slug      String    @unique
+  articles  Article[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Tag {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  slug      String    @unique
+  articles  Article[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Media {
+  id        String   @id @default(uuid())
+  url       String
+  type      String   // image, video
+  altText   String?
+  createdAt DateTime @default(now())
+}

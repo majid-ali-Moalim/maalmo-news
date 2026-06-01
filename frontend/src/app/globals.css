@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: var(--font-inter);
+  --font-serif: var(--font-serif);
+  --font-outfit: var(--font-outfit);
+
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  
+  --color-news-accent: #cc0000; /* Editorial Red */
+  --color-news-gray: #f4f4f4;
+  --color-news-border: #e2e2e2;
+
+  --color-primary-light: #444444;
+  --color-primary: #111111;
+  --color-primary-dark: #000000;
+
+  --color-secondary-light: #555555;
+  --color-secondary: #333333;
+  --color-secondary-dark: #111111;
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #111111;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    @apply antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold text-primary;
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply container mx-auto px-4 md:px-6 lg:px-8;
+  }
+  
+  .news-ticker-container {
+    @apply bg-news-accent text-white overflow-hidden py-1.5 whitespace-nowrap text-xs font-bold uppercase tracking-widest;
+  }
+  
+  .news-ticker-content {
+    @apply inline-block animate-marquee;
+  }
+
+  .nav-link {
+    @apply text-xs font-bold uppercase tracking-wider text-gray-700 hover:text-news-accent transition-colors;
+  }
+}

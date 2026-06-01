@@ -1,0 +1,11 @@
+
+> backend@0.0.1 build
+> nest build
+
+prisma.config.ts:4:30 - error TS2307: Cannot find module 'prisma/config' or its corresponding type declarations.
+
+4 import { defineConfig } from "prisma/config";
+                               ~~~~~~~~~~~~~~~
+
+Found 1 error(s).
+

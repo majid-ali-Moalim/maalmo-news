@@ -1,0 +1,22 @@
+
+> frontend@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.1 (Turbopack)
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 12.6s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/layout.tsx:11:24
+Type error: Cannot find name 'Metadata'.
+
+   9 | const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+  10 |
+> 11 | export const metadata: Metadata = {
+     |                        ^
+  12 |   title: "Maalmo - Professional News Agency",
+  13 |   description: "Leading digital news frontier in Somalia and beyond.",
+  14 | };
+Next.js build worker exited with code: 1 and signal: null
