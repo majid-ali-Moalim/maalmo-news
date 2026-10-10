@@ -31,6 +31,7 @@ export declare class ArticlesService {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
     publish(id: string, publishedBy: string): Promise<Article>;
@@ -53,6 +54,7 @@ export declare class ArticlesService {
             isBreaking: boolean;
             isFeatured: boolean;
             publishedAt: Date | null;
+            publishedBy: string | null;
             viewCount: number;
         };
         analysis: {
@@ -73,6 +75,7 @@ export declare class ArticlesService {
             isBreaking: boolean;
             isFeatured: boolean;
             publishedAt: Date | null;
+            publishedBy: string | null;
             viewCount: number;
         }[];
         opinions: {
@@ -93,6 +96,7 @@ export declare class ArticlesService {
             isBreaking: boolean;
             isFeatured: boolean;
             publishedAt: Date | null;
+            publishedBy: string | null;
             viewCount: number;
         }[];
     }>;

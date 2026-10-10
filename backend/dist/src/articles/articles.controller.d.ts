@@ -50,6 +50,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
     publish(id: string, req: any): Promise<{
@@ -70,6 +71,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
     search(q: string, lang?: Language): Promise<({
@@ -101,6 +103,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     })[]>;
     getHighlights(): Promise<{
@@ -122,6 +125,7 @@ export declare class ArticlesController {
             isBreaking: boolean;
             isFeatured: boolean;
             publishedAt: Date | null;
+            publishedBy: string | null;
             viewCount: number;
         };
         analysis: {
@@ -142,6 +146,7 @@ export declare class ArticlesController {
             isBreaking: boolean;
             isFeatured: boolean;
             publishedAt: Date | null;
+            publishedBy: string | null;
             viewCount: number;
         }[];
         opinions: {
@@ -162,6 +167,7 @@ export declare class ArticlesController {
             isBreaking: boolean;
             isFeatured: boolean;
             publishedAt: Date | null;
+            publishedBy: string | null;
             viewCount: number;
         }[];
     }>;
@@ -183,6 +189,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
     findAll(status?: ArticleStatus, language?: Language, page?: string, limit?: string, categoryId?: string): Promise<{
@@ -203,6 +210,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }[]>;
     findOne(idOrSlug: string): Promise<{
@@ -223,6 +231,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
     update(id: string, data: any, req: any): Promise<{
@@ -243,6 +252,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
     remove(id: string): Promise<{
@@ -263,6 +273,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
     incrementView(id: string): Promise<{
@@ -283,6 +294,7 @@ export declare class ArticlesController {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     }>;
 }

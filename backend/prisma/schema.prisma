@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum Role {
@@ -12,6 +13,9 @@ enum Role {
   EDITOR
   EDITOR_IN_CHIEF
   TECH_ADMIN
+  PUBLISHING_DESK
+  FACT_CHECKER
+  LEGAL_ETHICS
 }
 
 enum Language {
@@ -23,6 +27,7 @@ enum ArticleStatus {
   IDEA
   DRAFT
   IN_REVIEW
+  FACT_CHECK
   APPROVED
   PUBLISHED
   CORRECTED

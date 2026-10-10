@@ -32,6 +32,7 @@ export declare class SearchService {
         isBreaking: boolean;
         isFeatured: boolean;
         publishedAt: Date | null;
+        publishedBy: string | null;
         viewCount: number;
     })[]>;
 }
